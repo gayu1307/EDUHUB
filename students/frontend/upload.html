@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Upload Notes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="hero">
+  <h1>📤 Upload Notes</h1>
+
+  <input type="file" id="file"><br><br>
+  <input id="subject" placeholder="Subject"><br><br>
+  <input id="topic" placeholder="Topic"><br><br>
+
+  <button onclick="upload()">Upload</button>
+</div>
+
+<script>
+const API_URL = "https://eduhub-api.onrender.com";
+
+async function upload() {
+  const form = new FormData();
+  form.append("file", file.files[0]);
+  form.append("user_id", "demo_user");
+  form.append("subject", subject.value);
+  form.append("topic", topic.value);
+
+  const res = await fetch(API_URL + "/api/upload", {
+    method: "POST",
+    body: form
+  });
+
+  alert("Uploaded successfully!");
+}
+</script>
+
+</body>
+</html>

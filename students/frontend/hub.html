@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Knowledge Hub</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="section">
+  <h2>📂 Knowledge Hub</h2>
+  <div id="notes" class="card-grid"></div>
+</div>
+
+<script>
+const API_URL = "https://eduhub-api.onrender.com";
+
+fetch(API_URL + "/api/notes")
+.then(res => res.json())
+.then(data => {
+  notes.innerHTML = data.map(n => `
+    <div class="card">
+      <h3>${n.topic}</h3>
+      <p>${n.subject}</p>
+      <a href="${n.file_url}" target="_blank">View PDF</a>
+    </div>
+  `).join("");
+});
+</script>
+
+</body>
+</html>
